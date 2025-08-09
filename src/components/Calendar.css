@@ -1,0 +1,156 @@
+.calendar-container {
+  display: grid;
+  grid-template-columns: 260px 1fr;
+  gap: 16px;
+  padding: 16px;
+}
+
+.filters-panel {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  padding: 12px;
+  position: sticky;
+  top: 12px;
+  height: fit-content;
+}
+
+.search-input {
+  width: 100%;
+  padding: 8px 10px;
+  border: 1px solid #d1d5db;
+  border-radius: 6px;
+  margin-bottom: 12px;
+}
+
+.filter-section { margin-bottom: 12px; }
+.filter-title { font-weight: 600; margin-bottom: 6px; }
+.filter-group { display: grid; gap: 6px; }
+.checkbox, .radio { display: flex; gap: 8px; align-items: center; }
+
+.month-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.month-title { display: flex; align-items: center; gap: 8px; }
+.nav-btn { padding: 6px 10px; }
+.today-btn { padding: 6px 10px; }
+.month-picker { padding: 6px 10px; border: 1px solid #d1d5db; border-radius: 6px; }
+.header-actions { display: flex; align-items: center; gap: 8px; }
+
+.month-grid {
+  border: 1px solid #dadce0; /* Google Calendar-like gray */
+  border-radius: 8px;
+  overflow: hidden;
+  background: #fff;
+}
+
+.weekday-row, .days-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+}
+
+.weekday-row { position: sticky; top: 0; z-index: 5; background: #fff; box-shadow: inset 0 -1px 0 #e5e7eb; }
+
+.weekday-cell {
+  font-size: 11px;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: #6b7280;
+  padding: 8px 10px;
+  background: #fff;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.day-cell {
+  min-height: 120px;
+  border-right: 1px solid #e5e7eb;
+  border-bottom: 1px solid #e5e7eb;
+  padding: 8px 6px 6px 6px;
+  position: relative;
+  background: white;
+}
+.day-cell.inactive { background: #fafafa; color: #9ca3af; }
+.day-cell.weekend { background: #fcfcff; }
+.day-cell .date-label { font-size: 12px; color: #6b7280; position: absolute; top: 6px; right: 8px; padding: 0 6px; border-radius: 9999px; }
+.day-cell.today { outline: 2px solid #2563eb; outline-offset: -2px; }
+.day-cell.today .date-label { background: #1a73e8; color: #fff; }
+.day-cell:hover { background: #f8fbff; }
+.day-cell.selected { background: #eef2ff; }
+
+.task-bar {
+  position: absolute;
+  left: 4px;
+  right: 4px;
+  min-height: 20px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 2px 8px;
+  font-size: 12px;
+  color: white;
+  cursor: grab;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.2);
+}
+.task-bar:active { cursor: grabbing; }
+.task-bar:hover { box-shadow: 0 2px 6px rgba(0,0,0,0.25); }
+.task-bar.is-start { border-top-left-radius: 20px; border-bottom-left-radius: 20px; }
+.task-bar.is-end { border-top-right-radius: 20px; border-bottom-right-radius: 20px; }
+.task-title { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+.task-color-todo { background: #6b7280; }
+.task-color-inprogress { background: #2563eb; }
+.task-color-review { background: #f59e0b; }
+.task-color-completed { background: #10b981; }
+
+.resize-handle {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  cursor: col-resize;
+}
+.resize-left { left: -2px; }
+.resize-right { right: -2px; }
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.4);
+  display: grid;
+  place-items: center;
+  z-index: 50;
+}
+.modal { background: white; width: 360px; border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,0.2); }
+.modal-header { padding: 12px 16px; border-bottom: 1px solid #eee; }
+.modal-body { padding: 12px 16px; display: grid; gap: 10px; }
+.modal-field { display: grid; gap: 6px; }
+.modal-footer { padding: 12px 16px; display: flex; justify-content: flex-end; gap: 8px; }
+.btn { padding: 8px 12px; border-radius: 8px; border: 1px solid #e5e7eb; }
+.btn-primary { background: #111827; color: white; }
+.btn-secondary { background: white; }
+
+/* Color palette inspired by Google Calendar */
+.task-color-todo { background: #7986cb; }
+.task-color-inprogress { background: #1a73e8; }
+.task-color-review { background: #f6bf26; color: #1f2937; }
+.task-color-completed { background: #33b679; }
+
+/* Responsive tweaks */
+@media (max-width: 1024px) {
+  .calendar-container { grid-template-columns: 1fr; }
+  .filters-panel { position: static; }
+}
+
+@media (max-width: 640px) {
+  .weekday-cell { font-size: 10px; padding: 6px; }
+  .day-cell { min-height: 90px; padding: 4px; }
+  .task-bar { font-size: 11px; }
+  .month-picker { display: none; }
+}
+
+
